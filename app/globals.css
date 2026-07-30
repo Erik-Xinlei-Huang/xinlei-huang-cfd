@@ -442,7 +442,7 @@ button {
 .hero__stats {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -453,7 +453,6 @@ button {
   gap: 12px;
   min-height: 86px;
   padding: 22px clamp(0px, 2vw, 28px);
-  border-right: 1px solid var(--line);
 }
 
 .stat:first-child {

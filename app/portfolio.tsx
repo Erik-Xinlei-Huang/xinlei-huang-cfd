@@ -211,8 +211,6 @@ const copy = {
     ],
     stats: [
       ["15", "listed works"],
-      ["200+", "citations"],
-      ["G13", "airway resolution"],
     ],
     researchKicker: "Research focus",
     researchTitle: "Mechanics, medicine, and the invisible motion between.",
@@ -335,8 +333,6 @@ const copy = {
     ],
     stats: [
       ["15", "项收录成果"],
-      ["200+", "次引用"],
-      ["G13", "气道建模深度"],
     ],
     researchKicker: "研究方向",
     researchTitle: "连接力学、医学与不可见的流动。",
