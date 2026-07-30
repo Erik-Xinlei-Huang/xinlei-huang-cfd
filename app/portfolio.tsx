@@ -565,6 +565,7 @@ function ScrollProgress() {
 export function Portfolio({ language }: { language: Language }) {
   const [category, setCategory] = useState<PublicationCategory>("all");
   const content = copy[language];
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
   useEffect(() => {
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
@@ -620,7 +621,11 @@ export function Portfolio({ language }: { language: Language }) {
           ))}
         </nav>
 
-        <a className="language-switch" href={content.langHref} aria-label={content.langLabel}>
+        <a
+          className="language-switch"
+          href={`${basePath}${content.langHref}`}
+          aria-label={content.langLabel}
+        >
           <span className="language-switch__dot" aria-hidden="true" />
           {content.langLabel}
         </a>
