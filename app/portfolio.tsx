@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 type Language = "en" | "zh";
@@ -180,18 +181,34 @@ const copy = {
     navIds: ["research", "publications", "approach", "profile"],
     langLabel: "中文版",
     langHref: "/zh",
-    eyebrow: "Computational fluid dynamics · Sydney, Australia",
-    heroLineOne: "Engineering",
-    heroLineTwo: "the air we",
-    heroLineThree: "breathe.",
+    eyebrow: "Computational fluid dynamics researcher",
+    heroName: "Xinlei Huang",
+    heroNameSecondary: "黄新磊",
     intro:
-      "I model airflow, heat transfer and particle transport across CT-based human airways—connecting mechanical engineering with respiratory health.",
+      "I study airflow, heat transfer and particle transport in anatomically realistic human airways, connecting mechanical engineering with respiratory health.",
     affiliation:
-      "School of Mechanical & Mechatronic Engineering · University of Technology Sydney",
-    primaryCta: "Explore the research",
+      "PhD Candidate in Mechanical Engineering · University of Technology Sydney",
+    primaryCta: "Email Xinlei",
     secondaryCta: "Google Scholar",
-    canvasLabel: "Interactive computational flow field",
-    canvasHint: "Move to disturb the field",
+    portraitAlt: "Portrait of Xinlei Huang",
+    educationKicker: "Education",
+    education: [
+      {
+        date: "2023.05 — 2026.08",
+        degree: "PhD in Mechanical Engineering",
+        school: "University of Technology Sydney · Expected August 2026",
+      },
+      {
+        date: "2019.07 — 2022.02",
+        degree: "Bachelor of Engineering (Honours), Mechanical Engineering",
+        school: "University of Technology Sydney · First Class Honours",
+      },
+      {
+        date: "2017.07 — 2019.06",
+        degree: "Bachelor of Engineering, Mechanical Engineering",
+        school: "Henan University of Science and Technology",
+      },
+    ],
     stats: [
       ["15", "listed works"],
       ["200+", "citations"],
@@ -289,17 +306,33 @@ const copy = {
     navIds: ["research", "publications", "approach", "profile"],
     langLabel: "English",
     langHref: "/en",
-    eyebrow: "计算流体力学 · 澳大利亚悉尼",
-    heroLineOne: "用工程",
-    heroLineTwo: "理解每一次",
-    heroLineThree: "呼吸。",
+    eyebrow: "计算流体力学研究者",
+    heroName: "黄新磊",
+    heroNameSecondary: "Xinlei Huang",
     intro:
-      "我通过基于 CT 的人体气道模型，研究气流、传热与颗粒输运，将机械工程与呼吸健康连接起来。",
-    affiliation: "机械与机电工程学院 · 悉尼科技大学",
-    primaryCta: "探索研究",
+      "我研究解剖学真实人体气道中的气流、传热与颗粒输运，将机械工程与呼吸健康连接起来。",
+    affiliation: "机械工程博士研究生 · 悉尼科技大学",
+    primaryCta: "邮件联系",
     secondaryCta: "Google Scholar",
-    canvasLabel: "交互式计算流场",
-    canvasHint: "移动指针，扰动流场",
+    portraitAlt: "黄新磊个人照片",
+    educationKicker: "教育背景",
+    education: [
+      {
+        date: "2023.05 — 2026.08",
+        degree: "机械工程博士",
+        school: "悉尼科技大学 · 预计 2026 年 8 月完成",
+      },
+      {
+        date: "2019.07 — 2022.02",
+        degree: "机械工程荣誉学士",
+        school: "悉尼科技大学 · 一等荣誉",
+      },
+      {
+        date: "2017.07 — 2019.06",
+        degree: "机械工程学士",
+        school: "河南科技大学",
+      },
+    ],
     stats: [
       ["15", "项收录成果"],
       ["200+", "次引用"],
@@ -391,155 +424,6 @@ const copy = {
     footer: "以流动、证据与开放研究为核心。",
   },
 } as const;
-
-function FlowField({ label, hint }: { label: string; hint: string }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pointer = { x: 0, y: 0, active: false };
-    let frame = 0;
-    let width = 0;
-    let height = 0;
-    let particles: Array<{
-      x: number;
-      y: number;
-      speed: number;
-      phase: number;
-      color: string;
-    }> = [];
-
-    const reset = () => {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.floor(width * ratio);
-      canvas.height = Math.floor(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      particles = Array.from({ length: Math.max(70, Math.floor(width / 5.5)) }, (_, index) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        speed: 0.45 + Math.random() * 0.8,
-        phase: Math.random() * Math.PI * 2,
-        color: index % 9 === 0 ? "#ff5a3d" : index % 3 === 0 ? "#a9ecff" : "#39d9ff",
-      }));
-      context.fillStyle = "#101313";
-      context.fillRect(0, 0, width, height);
-    };
-
-    const drawBranches = () => {
-      context.save();
-      context.globalAlpha = 0.17;
-      context.strokeStyle = "#f3f0e8";
-      context.lineWidth = 1;
-      const origins = [
-        [width * 0.66, height * 0.12, width * 0.56, height * 0.52],
-        [width * 0.56, height * 0.52, width * 0.34, height * 0.78],
-        [width * 0.56, height * 0.52, width * 0.78, height * 0.8],
-      ];
-      origins.forEach(([x1, y1, x2, y2], index) => {
-        context.beginPath();
-        context.moveTo(x1, y1);
-        context.bezierCurveTo(
-          x1 + (index - 1) * 36,
-          (y1 + y2) * 0.5,
-          x2 - (index - 1) * 28,
-          (y1 + y2) * 0.72,
-          x2,
-          y2,
-        );
-        context.stroke();
-      });
-      context.restore();
-    };
-
-    const draw = () => {
-      context.fillStyle = reduced ? "#101313" : "rgba(16, 19, 19, 0.085)";
-      context.fillRect(0, 0, width, height);
-      drawBranches();
-
-      particles.forEach((particle) => {
-        const oldX = particle.x;
-        const oldY = particle.y;
-        const normalizedX = particle.x / Math.max(width, 1);
-        const normalizedY = particle.y / Math.max(height, 1);
-        let angle =
-          Math.sin(normalizedX * 6.4 + particle.phase) * 0.34 +
-          Math.cos(normalizedY * 5.1 - particle.phase) * 0.28 -
-          0.12;
-
-        if (pointer.active) {
-          const dx = pointer.x - particle.x;
-          const dy = pointer.y - particle.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          if (distance < 150) {
-            angle += Math.atan2(dy, dx) * (1 - distance / 150) * 0.26;
-          }
-        }
-
-        particle.x += Math.cos(angle) * particle.speed * 1.8;
-        particle.y += Math.sin(angle) * particle.speed * 1.8;
-
-        if (particle.x > width + 8 || particle.y < -8 || particle.y > height + 8) {
-          particle.x = -6;
-          particle.y = Math.random() * height;
-        }
-
-        context.beginPath();
-        context.moveTo(oldX, oldY);
-        context.lineTo(particle.x, particle.y);
-        context.strokeStyle = particle.color;
-        context.globalAlpha = 0.55;
-        context.lineWidth = particle.color === "#ff5a3d" ? 1.2 : 0.72;
-        context.stroke();
-      });
-
-      context.globalAlpha = 1;
-      if (!reduced) frame = window.requestAnimationFrame(draw);
-    };
-
-    const handlePointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-      pointer.active = true;
-    };
-    const handlePointerLeave = () => {
-      pointer.active = false;
-    };
-
-    reset();
-    draw();
-    window.addEventListener("resize", reset);
-    canvas.addEventListener("pointermove", handlePointerMove);
-    canvas.addEventListener("pointerleave", handlePointerLeave);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("resize", reset);
-      canvas.removeEventListener("pointermove", handlePointerMove);
-      canvas.removeEventListener("pointerleave", handlePointerLeave);
-    };
-  }, []);
-
-  return (
-    <div className="flow-field" aria-label={label}>
-      <canvas ref={canvasRef} aria-hidden="true" />
-      <div className="flow-field__axis flow-field__axis--x" />
-      <div className="flow-field__axis flow-field__axis--y" />
-      <span className="flow-field__label">CFD / 03</span>
-      <span className="flow-field__hint">{hint}</span>
-      <span className="flow-field__temperature">T′</span>
-    </div>
-  );
-}
 
 function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
@@ -633,15 +517,28 @@ export function Portfolio({ language }: { language: Language }) {
 
       <div id="main-content">
         <section className="hero section-grid">
+          <figure className="hero__portrait" data-reveal>
+            <Image
+              src={`${basePath}/xinlei-huang-portrait.jpg`}
+              alt={content.portraitAlt}
+              width={1332}
+              height={1391}
+              priority
+            />
+            <figcaption>
+              <span>Xinlei Huang</span>
+              <span>Sydney · Australia</span>
+            </figcaption>
+          </figure>
+
           <div className="hero__copy">
             <p className="eyebrow" data-reveal>
               <span aria-hidden="true" />
               {content.eyebrow}
             </p>
             <h1 className="hero__title" data-reveal>
-              <span>{content.heroLineOne}</span>
-              <span>{content.heroLineTwo}</span>
-              <span className="hero__title-accent">{content.heroLineThree}</span>
+              <span>{content.heroName}</span>
+              <span className="hero__title-accent">{content.heroNameSecondary}</span>
             </h1>
             <p className="hero__intro" data-reveal>
               {content.intro}
@@ -650,9 +547,9 @@ export function Portfolio({ language }: { language: Language }) {
               {content.affiliation}
             </p>
             <div className="hero__actions" data-reveal>
-              <a className="button button--dark" href="#research">
+              <a className="button button--dark" href="mailto:xinlei.huang@uts.edu.au">
                 {content.primaryCta}
-                <span aria-hidden="true">↘</span>
+                <span aria-hidden="true">↗</span>
               </a>
               <a
                 className="button button--line"
@@ -664,10 +561,21 @@ export function Portfolio({ language }: { language: Language }) {
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
-          </div>
 
-          <div className="hero__visual" data-reveal>
-            <FlowField label={content.canvasLabel} hint={content.canvasHint} />
+            <div className="hero__education" data-reveal>
+              <p className="hero__education-kicker">{content.educationKicker}</p>
+              <div className="education-list">
+                {content.education.map((item) => (
+                  <article className="education-item" key={item.date}>
+                    <time>{item.date}</time>
+                    <div>
+                      <h2>{item.degree}</h2>
+                      <p>{item.school}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="hero__stats" data-reveal>
