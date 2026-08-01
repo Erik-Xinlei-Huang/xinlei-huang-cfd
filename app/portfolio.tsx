@@ -337,7 +337,7 @@ const copy = {
     stats: [
       ["15", "项收录成果"],
       ["5", "SCI Q1 期刊"],
-      ["0", "中科院一区"],
+      ["3", "中科院一区TOP"],
       ["201", "Google Scholar 引用"],
     ],
     researchKicker: "研究方向",
