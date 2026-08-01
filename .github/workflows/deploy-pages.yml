@@ -37,7 +37,7 @@ jobs:
         run: npm run build:pages
         env:
           NEXT_PUBLIC_BASE_PATH: /xinlei-huang-cfd
-          NEXT_PUBLIC_SITE_URL: https://veraaacui.github.io/xinlei-huang-cfd
+          NEXT_PUBLIC_SITE_URL: https://erik-xinlei-huang.github.io/xinlei-huang-cfd
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
