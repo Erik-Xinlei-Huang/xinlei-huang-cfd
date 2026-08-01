@@ -212,7 +212,7 @@ const copy = {
     stats: [
       ["15", "listed works"],
       ["5", "SCI Q1 journals"],
-      ["0", "CAS Q1 journals"],
+      ["3", "CAS Q1 Top journals"],
       ["201", "Google Scholar citations"],
     ],
     researchKicker: "Research focus",
