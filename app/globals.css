@@ -442,7 +442,7 @@ button {
 .hero__stats {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -453,6 +453,11 @@ button {
   gap: 12px;
   min-height: 86px;
   padding: 22px clamp(0px, 2vw, 28px);
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+  border-right: 0;
 }
 
 .stat:first-child {
@@ -520,6 +525,16 @@ button {
 .lang-zh .approach__header h2,
 .lang-zh .profile__statement h2 {
   line-height: 1.13;
+}
+
+@media (min-width: 481px) {
+  .lang-zh .section-heading h2,
+  .lang-zh .approach__header h2,
+  .lang-zh .profile__statement h2 {
+    font-size: clamp(34px, 3.2vw, 52px);
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+  }
 }
 
 .section-heading--split > p,

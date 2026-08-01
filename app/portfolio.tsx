@@ -211,6 +211,9 @@ const copy = {
     ],
     stats: [
       ["15", "listed works"],
+      ["5", "SCI Q1 journals"],
+      ["0", "CAS Q1 journals"],
+      ["201", "Google Scholar citations"],
     ],
     researchKicker: "Research focus",
     researchTitle: "Mechanics, medicine, and the invisible motion between.",
@@ -333,6 +336,9 @@ const copy = {
     ],
     stats: [
       ["15", "项收录成果"],
+      ["5", "SCI Q1 期刊"],
+      ["0", "中科院一区"],
+      ["201", "Google Scholar 引用"],
     ],
     researchKicker: "研究方向",
     researchTitle: "连接力学、医学与不可见的流动。",
