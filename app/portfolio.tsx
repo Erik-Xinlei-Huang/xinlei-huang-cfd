@@ -21,6 +21,8 @@ const profileLinks = {
   linkedin: "https://au.linkedin.com/in/huang-xinlei",
 };
 
+const recognizedArticleLink = "https://doi.org/10.1002/ppsc.202400004";
+
 const publications: Publication[] = [
   {
     year: "2026",
@@ -268,6 +270,20 @@ const copy = {
       },
     ],
     openStudy: "Open study",
+    recognitionKicker: "Research recognition",
+    recognitionTitle: "Wiley Top Viewed Article 2025.",
+    recognitionIntro:
+      "Recognized among work published in Particle & Particle Systems Characterization during 2024, based on view count 12 months after publication.",
+    recognition: {
+      year: "2025",
+      publisher: "Wiley",
+      label: "Top Viewed Article",
+      title:
+        "A Comprehensive Numerical Study on the Transport and Deposition of Nasal Sprayed Pharmaceutical Aerosols in a Nasal-to-Lung Respiratory Tract Model",
+      venue: "Particle & Particle Systems Characterization · 42(2), 2400004",
+      link: recognizedArticleLink,
+    },
+    viewRecognition: "View recognized article",
     publicationsKicker: "Publication index",
     publicationsTitle: "Work across scales.",
     publicationsIntro:
@@ -393,6 +409,19 @@ const copy = {
       },
     ],
     openStudy: "查看研究",
+    recognitionKicker: "研究荣誉",
+    recognitionTitle: "Wiley 2025 高浏览量论文",
+    recognitionIntro:
+      "该荣誉面向 2024 年发表于《Particle & Particle Systems Characterization》的论文，依据发表后 12 个月的浏览量评定。",
+    recognition: {
+      year: "2025",
+      publisher: "Wiley",
+      label: "年度高浏览量论文",
+      title: "鼻喷药物气溶胶在鼻腔至肺部呼吸道模型中的输运与沉积：系统数值研究",
+      venue: "Particle & Particle Systems Characterization · 42(2), 2400004",
+      link: recognizedArticleLink,
+    },
+    viewRecognition: "查看获奖论文",
     publicationsKicker: "论文索引",
     publicationsTitle: "跨越不同尺度的研究。",
     publicationsIntro:
@@ -645,6 +674,38 @@ export function Portfolio({ language }: { language: Language }) {
           </div>
         </section>
 
+        <section id="recognition" className="section recognition">
+          <div className="section-heading section-heading--split" data-reveal>
+            <div>
+              <p className="section-kicker">{content.recognitionKicker}</p>
+              <h2>{content.recognitionTitle}</h2>
+            </div>
+            <p>{content.recognitionIntro}</p>
+          </div>
+
+          <a
+            className="recognition-entry"
+            href={content.recognition.link}
+            target="_blank"
+            rel="noreferrer"
+            data-reveal
+            aria-label={`${content.viewRecognition}: ${content.recognition.title}`}
+          >
+            <span className="recognition-entry__date">
+              <strong>{content.recognition.year}</strong>
+              <span>{content.recognition.publisher}</span>
+            </span>
+            <span className="recognition-entry__body">
+              <span className="recognition-entry__label">{content.recognition.label}</span>
+              <span className="recognition-entry__title">{content.recognition.title}</span>
+              <span className="recognition-entry__venue">{content.recognition.venue}</span>
+            </span>
+            <span className="recognition-entry__link">
+              {content.viewRecognition} <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </section>
+
         <section id="publications" className="section publications">
           <div className="section-heading section-heading--split" data-reveal>
             <div>
@@ -674,15 +735,13 @@ export function Portfolio({ language }: { language: Language }) {
           </div>
 
           <div className="publication-list" aria-live="polite">
-            {visiblePublications.map((publication, index) => (
+            {visiblePublications.map((publication) => (
               <a
                 className="publication-row"
                 href={publication.link}
                 target="_blank"
                 rel="noreferrer"
                 key={`${publication.year}-${publication.title.en}`}
-                data-reveal
-                style={{ "--row-index": index } as React.CSSProperties}
                 aria-label={`${content.viewPublication}: ${publication.title[language]}`}
               >
                 <span className="publication-row__year">{publication.year}</span>

@@ -773,6 +773,113 @@ button {
   transform: translate(3px, -3px);
 }
 
+.recognition {
+  background: var(--vermillion);
+  color: var(--ink);
+}
+
+.recognition .section-kicker {
+  color: var(--ink);
+}
+
+.recognition .section-heading--split > p {
+  color: rgba(16, 19, 19, 0.72);
+}
+
+.recognition-entry {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: clamp(28px, 4vw, 68px);
+  align-items: center;
+  padding: 34px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    padding 180ms ease;
+}
+
+.recognition-entry:hover,
+.recognition-entry:focus-visible {
+  margin: 0 -24px;
+  padding-right: 24px;
+  padding-left: 24px;
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.recognition-entry__date {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recognition-entry__date strong {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: clamp(38px, 4vw, 60px);
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+.recognition-entry__date span,
+.recognition-entry__label,
+.recognition-entry__venue {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.recognition-entry__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.recognition-entry__label {
+  margin-bottom: 14px;
+}
+
+.recognition-entry__title {
+  max-width: 980px;
+  font-size: clamp(25px, 2.8vw, 43px);
+  font-weight: 590;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+.lang-zh .recognition-entry__title {
+  line-height: 1.35;
+}
+
+.recognition-entry__venue {
+  margin-top: 18px;
+  opacity: 0.68;
+}
+
+.recognition-entry__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.recognition-entry__link span {
+  font-size: 20px;
+  transition: transform 180ms ease;
+}
+
+.recognition-entry:hover .recognition-entry__link span,
+.recognition-entry:focus-visible .recognition-entry__link span {
+  transform: translate(3px, -3px);
+}
+
 .publications {
   background: var(--ink);
   color: var(--ivory);
@@ -1242,6 +1349,14 @@ button {
     grid-column: 2;
   }
 
+  .recognition-entry {
+    grid-template-columns: 118px minmax(0, 1fr);
+  }
+
+  .recognition-entry__link {
+    grid-column: 2;
+  }
+
   .approach__header {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1331,6 +1446,15 @@ button {
   }
 
   .featured-card__link {
+    grid-column: 1;
+  }
+
+  .recognition-entry {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .recognition-entry__link {
     grid-column: 1;
   }
 
