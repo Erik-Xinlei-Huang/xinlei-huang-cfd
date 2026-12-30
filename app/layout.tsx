@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,17 +7,13 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export function generateMetadata(): Metadata {
   const origin =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://xinlei-huang-cfd.huiningcui1.chatgpt.site";
+    "https://erik-xinlei-huang.github.io/xinlei-huang-cfd";
 
   return {
+    icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg` },
     title: {
       default: "Xinlei Huang — Computational Fluid Dynamics",
       template: "%s · Xinlei Huang",
@@ -60,9 +56,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={geistSans.variable}>
         {children}
       </body>
     </html>
