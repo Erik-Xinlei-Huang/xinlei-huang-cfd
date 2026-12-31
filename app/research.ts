@@ -146,12 +146,22 @@ export const methods: Study = {
 };
 
 export const thumbnails: Record<string, string> = {
+  "4206230110871921383": "pisld",
   roLk4NBRz8UC: "flow",
+  UebtZRa9Y70C: "subzero-les",
+  "4104813298444071662": "cigarette-microplastics",
   Se3iqnhoufwC: "heliox",
+  "8469096989226705289": "microplastics-chapter",
   eQOLeE2rZwMC: "pressure",
   "Tyk-4Ss8FVUC": "spray",
+  LkGwnXOMwfcC: "airway-structure",
+  _FxGoFyzp5QC: "neurophysnet",
   d1gkVwhDpl0C: "particles-slow",
   UeHWp8X0CEIC: "cpap",
   zYLM7Y9cAGgC: "temperature-early",
   W7OEmFMy1HYC: "cold",
+  "9yKSN-GCB0IC": "aortic-aneurysm",
+  "u-x6o8ySG0sC": "lung-16",
+  "2osOgNQ5qMEC": "air-jet-loom",
+  ufrVoPGSRksC: "nasal-delivery",
 };

@@ -3,18 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { education, profileLinks, publications, type Language, type PublicationCategory } from "./publications";
-import { references } from "./references";
+import { articleUrl, references } from "./references";
 import { breath, methods, studies, thumbnails, type Study } from "./research";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const figureUrl = (file: string) => `${base}/figures/${file}.webp`;
 const topics = ["all", "particles", "therapy", "thermal", "methods"] as const;
 const mail = "xinlei.huang@uts.edu.au";
-
-function articleUrl(id: string) {
-  const { doi, pdf } = references[id];
-  return doi ? `https://doi.org/${doi}` : pdf;
-}
 
 function Arrow() {
   return <span className="out" aria-hidden="true">↗</span>;
@@ -142,7 +137,7 @@ function PublicationList({language, category, filter}: {
     [publications.length, zh ? "项收录成果" : "listed works"],
     [5, zh ? "SCI Q1 期刊" : "SCI Q1 journals"],
     [3, zh ? "中科院一区TOP" : "CAS Q1 Top journals"],
-    [251, zh ? "Google Scholar 引用（2026 年 8 月）" : "Scholar citations (Dec 2026)"],
+    [251, zh ? "Google Scholar 引用（2026 年 12 月）" : "Scholar citations (Dec 2026)"],
   ];
   return <section className="papers" id="publications">
     <div className="section-title">
@@ -169,7 +164,7 @@ function PublicationList({language, category, filter}: {
             <p lang="en">{before}<strong>Xinlei Huang</strong>{after}</p>
             <div className="resources">
               <cite lang="en">{venue}</cite>
-              {doi && <a href={articleUrl(id)} target="_blank" rel="noreferrer">DOI <Arrow /></a>}
+              {doi && <a href={`https://doi.org/${doi}`} target="_blank" rel="noreferrer">DOI <Arrow /></a>}
               {pdf && <a href={pdf} target="_blank" rel="noreferrer">PDF <Arrow /></a>}
               <a href={link} target="_blank" rel="noreferrer">Scholar <Arrow /></a>
             </div>

@@ -17,11 +17,27 @@ for (const lang of ["en", "zh"]) {
       }
       assert.match(html, /10\.1002\/ppsc\.202400004/);
       assert.match(html, /Wiley (Top Viewed Article 2025|2025 年度高浏览量论文)/);
+      assert.match(html, /sciencedirect\.com\/science\/chapter\/edited-volume\/pii\/B9780443456350000069/);
+      assert.match(html, /sciopen\.com\/article\/10\.1007\/s42757-026-0287-0/);
+      assert.match(html, /sciopen\.com\/local\/article_pdf\/10\.1007\/s42757-026-0287-0\.pdf/);
+      assert.match(html, /10\.1007\/978-981-92-8156-5_1/);
+      assert.doesNotMatch(html, /doi\.org\/10\.1007\/s42757-026-0287-0/);
     }
     assert.ok(page.includes(prefix + lang + "/cv/"));
-    assert.equal(page.match(/class="publication-row"/g)?.length, 15);
-    assert.equal(new Set(page.match(/https:\/\/doi\.org\/[^"]+(?=")/g)).size, 13);
-    assert.equal(page.match(/>PDF /g)?.length, 10);
+    const cvWorks = cv.match(/<ol>.*?<\/ol>/s)[0];
+    assert.equal(cvWorks.match(/<li>/g)?.length, 18);
+    const rows = page.match(/<article class="publication-row"[^>]*>.*?<\/article>/gs);
+    assert.equal(rows.length, 18);
+    const figures = rows.map(row => {
+      const image = row.match(/class="thumbnail" href="([^"]+)"/)?.[1];
+      assert.ok(image && row.includes('src="' + image + '"'), "Missing publication image or full-size link");
+      return image;
+    });
+    assert.equal(new Set(figures).size, rows.length);
+    assert.equal(new Set(page.match(/https:\/\/doi\.org\/[^"]+(?=")/g)).size, 15);
+    assert.equal(page.match(/>PDF /g)?.length, 11);
+    const stats = page.match(/<ul class="stats">.*?<\/ul>/s)[0].replace(/<[^>]*>/g, "");
+    assert.ok(stats.includes(lang === "en" ? "251 Scholar citations (Dec 2026)" : "251 Google Scholar 引用（2026 年 12 月）"));
     assert.match(page, /\/figures\/flow\.webp/);
     assert.ok(page.indexOf('id="profile"') < page.indexOf('id="research"'));
     assert.match(page, lang === "en" ? /CAS Q1 Top journals/ : /中科院一区TOP/);

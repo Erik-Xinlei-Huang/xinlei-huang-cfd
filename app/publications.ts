@@ -19,6 +19,17 @@ export const profileLinks = {
 
 export const publications: Publication[] = [
   {
+    id: "4206230110871921383",
+    year: "2026",
+    title: {
+      en: "PiSLD: Unified Spatial Graph Learning and Physics-Informed Latent Neural Dynamics for EEG Modeling",
+      zh: "PiSLD：融合空间图学习与物理信息潜在神经动力学的脑电建模框架",
+    },
+    venue: "International Conference on Neural Information Processing (ICONIP 2026) · 3–16",
+    category: "methods",
+    link: "https://scholar.google.com/scholar?cluster=4206230110871921383&hl=en",
+  },
+  {
     id: "roLk4NBRz8UC",
     year: "2026",
     title: {
@@ -41,6 +52,17 @@ export const publications: Publication[] = [
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wyCcieMAAAAJ&citation_for_view=wyCcieMAAAAJ:UebtZRa9Y70C",
   },
   {
+    id: "4104813298444071662",
+    year: "2026",
+    title: {
+      en: "Transport and deposition of cigarette microplastics in human respiratory tracts",
+      zh: "香烟烟雾中微塑料在人体呼吸道内的输运与沉积",
+    },
+    venue: "Experimental and Computational Multiphase Flow",
+    category: "particles",
+    link: "https://scholar.google.com/scholar?cluster=4104813298444071662&hl=en",
+  },
+  {
     id: "Se3iqnhoufwC",
     year: "2026",
     title: {
@@ -50,6 +72,17 @@ export const publications: Publication[] = [
     venue: "Experimental and Computational Multiphase Flow · 8, 295–312",
     category: "particles",
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wyCcieMAAAAJ&citation_for_view=wyCcieMAAAAJ:Se3iqnhoufwC",
+  },
+  {
+    id: "8469096989226705289",
+    year: "2026",
+    title: {
+      en: "Scientific advancements in microplastic pollution research",
+      zh: "微塑料污染研究进展",
+    },
+    venue: "Microplastics in Animal and Human Physiology · 21–38",
+    category: "particles",
+    link: "https://scholar.google.com/scholar?cluster=8469096989226705289&hl=en",
   },
   {
     id: "eQOLeE2rZwMC",

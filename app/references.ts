@@ -1,6 +1,20 @@
-// Keys are the work IDs after the final colon in Google Scholar citation URLs.
+// Keys are Google Scholar work IDs or cluster numbers, stored as strings.
 // Author order follows the published record. PDF links point to open copies.
-export const references: Record<string, { authors: string; doi?: string; pdf?: string }> = {
+export const references: Record<string, { authors: string; doi?: string; pdf?: string; publisherUrl?: string }> = {
+  "4206230110871921383": {
+    authors: "Zhenyu Xia, Xinlei Huang, Yuantong Gu, Suvash C. Saha",
+    doi: "10.1007/978-981-92-8156-5_1",
+  },
+  "4104813298444071662": {
+    authors: "Xinlei Huang, Dongbin Wei, Akshoy Ranjan Paul, Suvash C. Saha",
+    publisherUrl: "https://www.sciopen.com/article/10.1007/s42757-026-0287-0",
+    pdf: "https://www.sciopen.com/local/article_pdf/10.1007/s42757-026-0287-0.pdf",
+  },
+  "8469096989226705289": {
+    authors: "Shuvra Debnath, Xinlei Huang, Suvash C. Saha",
+    publisherUrl: "https://www.sciencedirect.com/science/chapter/edited-volume/pii/B9780443456350000069",
+    doi: "10.1016/B978-0-443-45635-0.00006-9",
+  },
   roLk4NBRz8UC: {
     authors: "Xinlei Huang, Isabella Francis, YuanTong Gu, Suvash C. Saha",
     doi: "10.1016/j.resp.2026.104570",
@@ -70,3 +84,8 @@ export const references: Record<string, { authors: string; doi?: string; pdf?: s
     pdf: "https://www.afms.org.au/proceedings/23/Saha_et_al_2022.pdf",
   },
 };
+
+export function articleUrl(id: string) {
+  const { publisherUrl, doi, pdf } = references[id];
+  return publisherUrl ?? (doi ? `https://doi.org/${doi}` : pdf);
+}

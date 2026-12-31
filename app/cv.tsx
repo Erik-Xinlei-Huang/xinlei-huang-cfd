@@ -1,7 +1,7 @@
 "use client";
 
 import { education, profileLinks, publications } from "./publications";
-import { references } from "./references";
+import { articleUrl, references } from "./references";
 import styles from "./cv.module.css";
 
 const copy = {
@@ -76,7 +76,7 @@ export function AcademicCV({ language }: { language: "zh" | "en" }) {
               <li key={id}>
                 <span className={styles.date}>{year}</span>
                 <div>
-                  <a className={styles.title} href={href}>{title[language]}</a>
+                  <a className={styles.title} href={articleUrl(id) ?? link}>{title[language]}</a>
                   {zh && <div lang="en">{title.en}</div>}
                   {authors && (
                     <p lang="en">
