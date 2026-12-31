@@ -142,7 +142,7 @@ function PublicationList({language, category, filter}: {
     [publications.length, zh ? "项收录成果" : "listed works"],
     [5, zh ? "SCI Q1 期刊" : "SCI Q1 journals"],
     [3, zh ? "中科院一区TOP" : "CAS Q1 Top journals"],
-    [201, zh ? "Google Scholar 引用（2026 年 8 月）" : "Scholar citations (Aug 2026)"],
+    [251, zh ? "Google Scholar 引用（2026 年 8 月）" : "Scholar citations (Dec 2026)"],
   ];
   return <section className="papers" id="publications">
     <div className="section-title">
